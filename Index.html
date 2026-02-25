@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Startside – Verktøy</title>
+  <style>
+    :root{
+      --bg:#0b0f14; --panel:#101826; --card:#0f172a;
+      --text:#e6edf3; --muted:#9fb0c0; --border:#1f2a3a;
+      --accent:#4cc9f0; --accent2:#80ed99;
+      --shadow: 0 12px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 700px at 20% 0%, rgba(76,201,240,.15), transparent 60%),
+                  radial-gradient(1200px 700px at 90% 10%, rgba(128,237,153,.10), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+    }
+    header{
+      padding: 28px 20px 8px;
+      max-width: 1200px; margin: 0 auto;
+    }
+    h1{
+      margin:0 0 10px; font-size: 22px; letter-spacing:.2px;
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+    }
+    .badge{
+      font-size:12px; color:var(--muted);
+      border:1px solid var(--border); padding:6px 10px;
+      border-radius:999px; background: rgba(16,24,38,.55);
+    }
+    .toolbar{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+      margin: 14px 0 0;
+    }
+    .search{
+      flex: 1 1 360px;
+      display:flex; gap:10px; align-items:center;
+      background: rgba(16,24,38,.55);
+      border:1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+    }
+    .search input{
+      width:100%;
+      background: transparent;
+      border:0; outline:0;
+      color: var(--text);
+      font-size: 14px;
+    }
+    .pillbtn{
+      border:1px solid var(--border);
+      background: rgba(16,24,38,.55);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor:pointer;
+      transition: transform .08s ease, border-color .15s ease;
+    }
+    .pillbtn:hover{ border-color: rgba(76,201,240,.55); }
+    .pillbtn:active{ transform: translateY(1px); }
+
+    main{
+      max-width: 1200px; margin: 0 auto;
+      padding: 14px 20px 40px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+    .section{
+      grid-column: span 12;
+      background: rgba(16,24,38,.45);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(6px);
+    }
+    .section h2{
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: var(--muted);
+      letter-spacing: .4px;
+      text-transform: uppercase;
+      display:flex; justify-content:space-between; gap:12px; align-items:center;
+    }
+    .count{font-size:12px; color: var(--muted);}
+    .links{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 980px){ .links{ grid-template-columns: repeat(3, 1fr);} }
+    @media (max-width: 720px){ .links{ grid-template-columns: repeat(2, 1fr);} }
+    @media (max-width: 460px){ .links{ grid-template-columns: 1fr;} }
+
+    a.tile{
+      text-decoration:none;
+      background: linear-gradient(180deg, rgba(15,23,42,.85), rgba(15,23,42,.55));
+      border: 1px solid rgba(31,42,58,.9);
+      border-radius: 14px;
+      padding: 12px 12px;
+      min-height: 56px;
+      display:flex; flex-direction:column; justify-content:center;
+      gap: 4px;
+      transition: transform .08s ease, border-color .15s ease, box-shadow .15s ease;
+    }
+    a.tile:hover{
+      transform: translateY(-1px);
+      border-color: rgba(76,201,240,.55);
+      box-shadow: 0 14px 34px rgba(0,0,0,.42);
+    }
+    .name{ font-weight: 650; font-size: 14px; color: var(--text); }
+    .desc{ font-size: 12px; color: var(--muted); line-height: 1.25; }
+
+    footer{
+      max-width: 1200px; margin: 0 auto;
+      padding: 0 20px 30px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .hint{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+      margin-top: 10px;
+    }
+    .kbd{
+      border:1px solid var(--border);
+      background: rgba(16,24,38,.55);
+      border-bottom-color: rgba(76,201,240,.35);
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 11px;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>
+      Startside – verktøy
+      <span class="badge">OSINT • sikkerhet • forskning • personvern</span>
+    </h1>
+
+    <div class="toolbar">
+      <div class="search" role="search">
+        <span style="color:var(--muted);font-size:13px;">🔎</span>
+        <input id="q" placeholder="Filtrer lenker (f.eks. 'dns', 'papers', 'breach', 'tech stack')…" autocomplete="off" />
+      </div>
+      <button class="pillbtn" id="openAll">Åpne synlige</button>
+      <button class="pillbtn" id="reset">Nullstill</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid">
+
+      <section class="section" data-section>
+        <h2>Alternative søk / “hidden web” <span class="count"></span></h2>
+        <div class="links">
+          <a class="tile" href="https://wiby.me/" target="_blank" rel="noopener" data-title="Wiby" data-tags="search indie old web">
+            <div class="name">Wiby</div><div class="desc">Personlige sider uten SEO-støy</div>
+          </a>
+          <a class="tile" href="https://search.marginalia.nu/" target="_blank" rel="noopener" data-title="Marginalia" data-tags="search non-commercial">
+            <div class="name">Marginalia</div><div class="desc">Non-commercial søk, mer “ekte web”</div>
+          </a>
+          <a class="tile" href="https://millionshort.com/" target="_blank" rel="noopener" data-title="Million Short" data-tags="search filter google">
+            <div class="name">Million Short</div><div class="desc">Filtrer bort topp-resultater</div>
+          </a>
+          <a class="tile" href="https://exa.ai/" target="_blank" rel="noopener" data-title="Exa" data-tags="search semantic sources">
+            <div class="name">Exa</div><div class="desc">“Source-first” web-søk</div>
+          </a>
+        </div>
+      </section>
+
+      <section class="section" data-section>
+        <h2>OSINT: selskaper / eierskap / nettverk <span class="count"></span></h2>
+        <div class="links">
+          <a class="tile" href="https://opencorporates.com/" target="_blank" rel="noopener" data-title="OpenCorporates" data-tags="company ownership registry">
+            <div class="name">OpenCorporates</div><div class="desc">Selskaps- og registerdata</div>
+          </a>
+          <a class="tile" href="https://littlesis.org/" target="_blank" rel="noopener" data-title="LittleSis" data-tags="people power connections">
+            <div class="name">LittleSis</div><div class="desc">Relasjoner mellom makt/kapital</div>
+          </a>
+          <a class="tile" href="https://offshoreleaks.icij.org/" target="_blank" rel="noopener" data-title="ICIJ Offshore Leaks" data-tags="panama pandora offshore">
+            <div class="name">ICIJ Offshore Leaks</div><div class="desc">Offshore-lekkasjedatabase</div>
+          </a>
+          <a class="tile" href="https://inteltechniques.com/" target="_blank" rel="noopener" data-title="IntelTechniques" data-tags="osint toolkit guides">
+            <div class="name">IntelTechniques</div><div class="desc">OSINT verktøy + metodikk</div>
+          </a>
+        </div>
+      </section>
+
+      <section class="section" data-section>
+        <h2>Sikkerhet: eksponerte systemer (ansvarlig bruk) <span class="count"></span></h2>
+        <div class="links">
+          <a class="tile" href="https://www.shodan.io/" target="_blank" rel="noopener" data-title="Shodan" data-tags="internet scan iot ports">
+            <div class="name">Shodan</div><div class="desc">Internett-tilkoblede tjenester</div>
+          </a>
+          <a class="tile" href="https://search.censys.io/" target="_blank" rel="noopener" data-title="Censys" data-tags="certificates tls x509 hosts">
+            <div class="name">Censys</div><div class="desc">Hosts og sertifikater (TLS/X.509)</div>
+          </a>
+          <a class="tile" href="https://haveibeenpwned.com/" target="_blank" rel="noopener" data-title="Have I Been Pwned" data-tags="breach email password">
+            <div class="name">Have I Been Pwned</div><div class="desc">Sjekk om e-post finnes i breaches</div>
+          </a>
+          <a class="tile" href="https://dehashed.com/" target="_blank" rel="noopener" data-title="DeHashed" data-tags="breach credentials">
+            <div class="name">DeHashed</div><div class="desc">Søk i lekkede credentials (konto)</div>
+          </a>
+        </div>
+      </section>
+
+      <section class="section" data-section>
+        <h2>Web-rekognosering / tracking / tech stack <span class="count"></span></h2>
+        <div class="links">
+          <a class="tile" href="https://publicwww.com/" target="_blank" rel="noopener" data-title="PublicWWW" data-tags="source code search">
+            <div class="name">PublicWWW</div><div class="desc">Søk i nettside-kildekode</div>
+          </a>
+          <a class="tile" href="https://builtwith.com/" target="_blank" rel="noopener" data-title="BuiltWith" data-tags="tech stack cms hosting">
+            <div class="name">BuiltWith</div><div class="desc">Teknologier bak et domene</div>
+          </a>
+          <a class="tile" href="https://www.wappalyzer.com/" target="_blank" rel="noopener" data-title="Wappalyzer" data-tags="tech stack extension">
+            <div class="name">Wappalyzer</div><div class="desc">Identifiser stack på nettsteder</div>
+          </a>
+          <a class="tile" href="https://www.ghostery.com/" target="_blank" rel="noopener" data-title="Ghostery" data-tags="trackers privacy">
+            <div class="name">Ghostery</div><div class="desc">Trackers og personvern</div>
+          </a>
+          <a class="tile" href="https://browserleaks.com/" target="_blank" rel="noopener" data-title="BrowserLeaks" data-tags="fingerprint privacy headers">
+            <div class="name">BrowserLeaks</div><div class="desc">Hva nettleseren din lekker</div>
+          </a>
+        </div>
+      </section>
+
+      <section class="section" data-section>
+        <h2>Arkivering / bevis / historikk <span class="count"></span></h2>
+        <div class="links">
+          <a class="tile" href="https://web.archive.org/" target="_blank" rel="noopener" data-title="Wayback Machine" data-tags="archive history snapshots">
+            <div class="name">Wayback Machine</div><div class="desc">Gamle versjoner av nettsider</div>
+          </a>
+          <a class="tile" href="https://perma.cc/" target="_blank" rel="noopener" data-title="Perma.cc" data-tags="archive citation">
+            <div class="name">Perma.cc</div><div class="desc">Stabile siteringslenker</div>
+          </a>
+          <a class="tile" href="https://archive.today/" target="_blank" rel="noopener" data-title="Archive.today" data-tags="archive snapshot">
+            <div class="name">Archive.today</div><div class="desc">Snapshot-arkiv</div>
+          </a>
+        </div>
+      </section>
+
+      <section class="section" data-section>
+        <h2>Forskning / papers / patenter (lovlig) <span class="count"></span></h2>
+        <div class="links">
+          <a class="tile" href="https://www.semanticscholar.org/" target="_blank" rel="noopener" data-title="Semantic Scholar" data-tags="papers research ai">
+            <div class="name">Semantic Scholar</div><div class="desc">Forskningssøk</div>
+          </a>
+          <a class="tile" href="https://www.connectedpapers.com/" target="_blank" rel="noopener" data-title="Connected Papers" data-tags="papers graph">
+            <div class="name">Connected Papers</div><div class="desc">Visualiser papir-nettverk</div>
+          </a>
+          <a class="tile" href="https://unpaywall.org/" target="_blank" rel="noopener" data-title="Unpaywall" data-tags="open access oa">
+            <div class="name">Unpaywall</div><div class="desc">Finn lovlige OA-versjoner</div>
+          </a>
+          <a class="tile" href="https://core.ac.uk/" target="_blank" rel="noopener" data-title="CORE" data-tags="open access repository">
+            <div class="name">CORE</div><div class="desc">Open-access aggregator</div>
+          </a>
+          <a class="tile" href="https://www.lens.org/" target="_blank" rel="noopener" data-title="Lens" data-tags="patents scholarly">
+            <div class="name">Lens</div><div class="desc">Patenter + scholarly search</div>
+          </a>
+          <a class="tile" href="https://www.dimensions.ai/" target="_blank" rel="noopener" data-title="Dimensions" data-tags="grants publications citations">
+            <div class="name">Dimensions</div><div class="desc">Publications, grants, metrics</div>
+          </a>
+        </div>
+      </section>
+
+      <section class="section" data-section>
+        <h2>Personvern: alias / disposable mail <span class="count"></span></h2>
+        <div class="links">
+          <a class="tile" href="https://simplelogin.io/" target="_blank" rel="noopener" data-title="SimpleLogin" data-tags="email alias privacy">
+            <div class="name">SimpleLogin</div><div class="desc">E-post alias</div>
+          </a>
+          <a class="tile" href="https://proton.me/pass" target="_blank" rel="noopener" data-title="Proton Pass" data-tags="password manager alias">
+            <div class="name">Proton Pass</div><div class="desc">Passord + alias</div>
+          </a>
+          <a class="tile" href="https://temp-mail.org/" target="_blank" rel="noopener" data-title="Temp Mail" data-tags="disposable email">
+            <div class="name">Temp Mail</div><div class="desc">Engangs e-post</div>
+          </a>
+        </div>
+      </section>
+
+      <section class="section" data-section>
+        <h2>Markeds-/ad-intel <span class="count"></span></h2>
+        <div class="links">
+          <a class="tile" href="https://www.similarweb.com/" target="_blank" rel="noopener" data-title="Similarweb" data-tags="traffic audience">
+            <div class="name">Similarweb</div><div class="desc">Trafikk- og audience-data</div>
+          </a>
+          <a class="tile" href="https://www.spyfu.com/" target="_blank" rel="noopener" data-title="SpyFu" data-tags="keywords competitors">
+            <div class="name">SpyFu</div><div class="desc">Keywords + konkurrentanalyse</div>
+          </a>
+          <a class="tile" href="https://moat.com/" target="_blank" rel="noopener" data-title="Moat" data-tags="ads archive">
+            <div class="name">Moat</div><div class="desc">Ad-kreativer og arkiv</div>
+          </a>
+        </div>
+      </section>
+
+      <section class="section" data-section>
+        <h2>Diverse <span class="count"></span></h2>
+        <div class="links">
+          <a class="tile" href="https://www.freecycle.org/" target="_blank" rel="noopener" data-title="Freecycle" data-tags="free local">
+            <div class="name">Freecycle</div><div class="desc">Gi bort / få gratis lokalt</div>
+          </a>
+          <a class="tile" href="https://www.swap.com/" target="_blank" rel="noopener" data-title="Swap" data-tags="secondhand clothing">
+            <div class="name">Swap</div><div class="desc">Secondhand-klær</div>
+          </a>
+          <a class="tile" href="https://www.metaculus.com/" target="_blank" rel="noopener" data-title="Metaculus" data-tags="forecast predictions">
+            <div class="name">Metaculus</div><div class="desc">Crowd-forecasting</div>
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    Tips:
+    <div class="hint">
+      <span class="kbd">Ctrl</span> + <span class="kbd">L</span> (fokus på adresselinje) •
+      <span class="kbd">Ctrl</span> + <span class="kbd">F</span> (nettleser-søk) •
+      Skriv i filterfeltet for å skjule irrelevante lenker.
+    </div>
+  </footer>
+
+  <script>
+    const q = document.getElementById('q');
+    const reset = document.getElementById('reset');
+    const openAll = document.getElementById('openAll');
+
+    const tiles = Array.from(document.querySelectorAll('a.tile'));
+    const sections = Array.from(document.querySelectorAll('[data-section]'));
+
+    function normalize(s){ return (s||'').toLowerCase().trim(); }
+
+    function applyFilter() {
+      const needle = normalize(q.value);
+      let visibleCount = 0;
+
+      tiles.forEach(t => {
+        const hay = normalize(t.dataset.title + ' ' + t.dataset.tags + ' ' + t.innerText);
+        const show = !needle || hay.includes(needle);
+        t.style.display = show ? '' : 'none';
+        if (show) visibleCount++;
+      });
+
+      sections.forEach(sec => {
+        const countEl = sec.querySelector('.count');
+        const linkWrap = sec.querySelector('.links');
+        const visibleTiles = Array.from(linkWrap.querySelectorAll('a.tile'))
+          .filter(a => a.style.display !== 'none').length;
+
+        countEl.textContent = `(${visibleTiles})`;
+        sec.style.display = visibleTiles ? '' : 'none';
+      });
+    }
+
+    q.addEventListener('input', applyFilter);
+
+    reset.addEventListener('click', () => {
+      q.value = '';
+      applyFilter();
+      q.focus();
+    });
+
+    openAll.addEventListener('click', () => {
+      // Åpner kun de som er synlige etter filteret (nettleser kan blokkere mange popup-vinduer).
+      const visible = tiles.filter(a => a.style.display !== 'none');
+      visible.forEach(a => window.open(a.href, '_blank', 'noopener'));
+    });
+
+    // initial counts
+    applyFilter();
+  </script>
+</body>
+</html>
